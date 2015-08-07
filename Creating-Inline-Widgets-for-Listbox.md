@@ -1,8 +1,8 @@
-An inline widget is a child of a specified widget, it is associated with the data which is represented in other widget. The listbox inline widgets is assocated with the column of a certain item.
+An inline widget is a child of a specified widget. It is associated with the data which is represented in the other widget. The `listbox` inline widgets are associated with the column of certain item.
 
-The following example demonstrates the use of listbox inline widget to create 2 widgets that represent a column of a listbox item.
+The following example demonstrates the use of `listbox` inline widgets to create 2 widgets that represent a column of a `listbox` item.
 
-````
+```cpp
 using namespace nana;
 
 //Creates a textbox and button
@@ -98,11 +98,11 @@ private:
     textbox txt_;
     button btn_;
 };
-````
+```
 
 Use this inline_widget
 
-````
+```cpp
 int main()
 {
 	using namespace nana;
@@ -136,7 +136,7 @@ int main()
 	fm.show();
 	exec();
 }
-````
+```
 
 The Screenshot
 
