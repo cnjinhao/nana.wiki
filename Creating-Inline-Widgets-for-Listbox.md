@@ -142,8 +142,8 @@ The Screenshot
 
 ![Inline Widget Screenshot](http://nanapro.org/wiki_img/listbox_inline_widget/screenshot.png)
 
-whether_to_draw() method determines the listbox whether to draw the text of the sub item. Another case of use of whether_to_draw is to make UI good look.
+`whether_to_draw()` method determines whether the `listbox` have to draw the text of the sub item. Another case of use of `whether_to_draw` is to make UI good look.
 
 ![Whether to draw](http://nanapro.org/wiki_img/listbox_inline_widget/whether_to_draw.png)
 
-The listbox internally manages these inline_widget object, and the inline_widget object is temporarily bound to a item. The listbox at most creates the number of inline_widget objects for the number of displaying items. If a listbox has 1000 items and displays 10 items on the screen due to its height, the listbox only creates 10 instances of inline_widget. When the listbox's scrollbar scrolls, these 10 inline_widget objects will be rebound to the new items by calling inline_notifier_interface::activate() method. For the reason that, the inline_widget should not keep the data which is assocated with a certain listbox item.
+The `listbox` internally manages these `inline_widget` objects, and each `inline_widget` object is temporarily bound to an item. The `listbox` creates at most the number of `inline_widget` objects for the number of displaying items. If a `listbox` has 1000 items but only displays 10 items on the screen due to its height, the `listbox` only creates 10 instances of the `inline_widget`s. When the listbox's scrollbar scrolls, these 10 `inline_widget`s objects will be rebound to other items by calling the `inline_notifier_interface::activate()` method. For these reason, the `inline_widget` should not keep the data associated with certain listbox item.
