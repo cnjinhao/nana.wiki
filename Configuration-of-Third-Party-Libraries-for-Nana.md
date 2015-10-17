@@ -1,4 +1,4 @@
-This page gives a brief description to illustrate how to configure third party libraries which are required by Nana for a certain feature.
+This page gives a brief description to illustrate how to configure third party libraries for Nana(1.2 and later).
 
 * **PNG** support requires libpng and zlib
 * **JPEG** supoort requires libjpeg
