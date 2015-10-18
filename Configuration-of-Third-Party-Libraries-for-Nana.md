@@ -3,7 +3,7 @@ This page gives a brief description to illustrate how to configure third party l
 * **PNG** support requires libpng and zlib
 * **JPEG** supoort requires libjpeg
 
-Some switches in <nana/config.hpp> file determine whether enable/disable support of certain features.
+Some switches in "nana/config.hpp" file determine whether enable/disable support of certain features.
 * **NANA_ENABLE_PNG** for PNG support
 * **NANA_ENABLE_JPEG** for JPEG support
 
@@ -25,7 +25,7 @@ For example, if the path of Nana is C:\Nana, then the extrlib directory is C:\Na
 
 Extract files from the compressed file to the **%extrlib%**. Then you can see some static libraries(.lib/.a files) and a directory called **nana_extrlib**. The **nana_extrlib** includes some library header files, these header files are included by Nana for a certain feature.
 
-Modify the marco in header file <nana/config.hpp> for a feataure which is prepared.
+Modify the marco in header file "nana/config.hpp" for a feataure which is prepared.
 
 * define **NANA_ENABLE_PNG** for support of PNG
 * define **NANA_ENABLE_JPEG** for support of JPEG
@@ -36,7 +36,7 @@ At last, rebuild Nana.
 
 Install the open source library in your system.
 
-Open <nana/config.hpp>, define NANA_ENABLE_XXX to enable the feature, then remove the marco **NANA_LIBPNG** or **NANA_LIBJPEG** to make Nana include library header file from operating system, not the header file in **%extrlib%/nana_extrlib**.
+Open "nana/config.hpp", define NANA_ENABLE_XXX to enable the feature, then remove the marco **NANA_LIBPNG** or **NANA_LIBJPEG** to make Nana include library header file from operating system, not the header file in **%extrlib%/nana_extrlib**.
 
 Rebuild Nana.
 
