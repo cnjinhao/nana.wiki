@@ -41,6 +41,7 @@ Open "nana/config.hpp", define NANA_ENABLE_XXX to enable the feature, then remov
 Rebuild Nana.
 
 ## Enable the PNG support in Visual Studio 2015
+(This method also applies to other third party libraries)
 
 **libpng** requires zlib, download the libpng and zlib in VC2015 folder at https://sourceforge.net/projects/nanapro/files/extrlib.
 
