@@ -56,7 +56,7 @@ Cancel the comment to enable the support of PNG
 //Support for PNG
 //	Define the NANA_ENABLE_PNG to enable the support of PNG.
 //
-//#define NANA_ENABLE_PNG	//!
+#define NANA_ENABLE_PNG	//!
 #if defined(NANA_ENABLE_PNG)
 	#define NANA_LIBPNG	//Comment it to use libpng from operating system.
 #endif
