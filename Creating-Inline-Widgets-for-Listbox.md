@@ -140,7 +140,7 @@ int main()
 
 The Screenshot
 
-![Inline Widget Screenshot](http://nanapro.org/wiki_img/listbox_inline_widget/screenshot.png)
+![Inline Widget Screenshot](http://nanapro.sourceforge.net/wiki_img/listbox_inline_widget/screenshot.png)
 
 `whether_to_draw()` method determines whether the `listbox` have to draw the text of the sub item. Another case of use of `whether_to_draw` is to make UI good look.
 
