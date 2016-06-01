@@ -1,3 +1,5 @@
+> Minimum supported: Nana 1.4
+
 Listbox is a sequence contaienr, but it provides functions to allow the categories can be accessed through Key-Value pairs.
 
 ```c++
