@@ -5,3 +5,5 @@
 ## Using Widgets
 ### listbox
 [Associative Categories](https://github.com/cnjinhao/nana/wiki/Listbox-Associative-Category)
+### Textbox
+[Highlighting Words](https://github.com/cnjinhao/nana/wiki/Textbox-:-Highlighting-Words)
