@@ -70,10 +70,10 @@ private:
 		pos_ = pos;
 	}
 
-	//Sets the inline widget selected
-	void selected(bool is_selected) override
+	void notify_status(status_type status, bool status_on) override
 	{
-		if(is_selected)
+		//Sets focus for the textbox when the item is selected
+		if((status_type::select == status) && status_on)
 			txt_.focus();
 	}
 
