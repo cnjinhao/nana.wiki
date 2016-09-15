@@ -39,7 +39,11 @@ private:
 				indicator_->modify(pos_, txt_.caption());
 			}
 		});
-
+		//Or modify the item when typing
+		txt_.events().text_changed([this]()
+		{
+			indicator_->modify(pos_, txt_.caption());
+		});
 		//Create button
 		btn_.create(wd);
 		btn_.caption(L"Delete");
@@ -82,7 +86,10 @@ private:
 	//Sets the value of inline widget with the value of the sub item
 	virtual void set(const value_type& value)
 	{
-		txt_.caption(value);
+		//Avoid emitting text_changed to set caption again, otherwise it
+		//causes infinite recursion.
+		if(txt_.caption() != value)
+			txt_.caption(value);
 	}
 
 	//Determines whether to draw the value of sub item
