@@ -73,7 +73,7 @@ private:
 	void notify_status(status_type status, bool status_on) override
 	{
 		//Sets focus for the textbox when the item is selected
-		if((status_type::select == status) && status_on)
+		if((status_type::selecting == status) && status_on)
 			txt_.focus();
 	}
 
