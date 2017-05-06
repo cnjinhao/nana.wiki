@@ -70,3 +70,37 @@ int main()
 }
 ```
 In the second example, the `menu` is defined as a local variable. If displays the menu by calling `menu::popup`, the menu window will be closed immediately, even never see a menu window displayed. Because `menu::popup` doesn't block until the menu window gets closed, the menu will be destructed when exits the mouse-up event handler.
+
+# Sub Menu
+There are to ways to create sub menu for an item.
+```C++
+//1, Set an existing menu as a sub menu.
+menu popup_menu;
+popup_menu.append("Hello");
+
+menu existing_menu;
+existing_menu.append("World");
+
+//Sets the existing_menu as a sub menu for popup_menu.
+popup_menu.link(0, existing_menu);
+```
+```C++
+//2, Create a sub menu.
+menu popup_menu;
+popup_menu.append("Hello");
+
+auto sub = popup_menu.create_sub_menu(0);
+sub->append("World");
+```
+To retrive the sub menu of a certain item, use `menu::link`.
+```C++
+auto sub = menu.link(1);
+//It returns a pointer to the sub menu of the 2nd item.
+```
+
+# Shortkey
+The menu sets a shortkey with a character behind the first of &-character in text for an item.
+```C++
+menu.append("File(&F)");
+menu.append("&File");
+```
