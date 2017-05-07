@@ -3,6 +3,7 @@
 ## Fundamental Concept
 [Inline Widgets](https://github.com/cnjinhao/nana/wiki/Creating-Inline-Widgets-for-Listbox)
 ## Using Widgets
+[Menu](https://github.com/cnjinhao/nana/wiki/Using-Menu)
 ### listbox
 [Associative Categories](https://github.com/cnjinhao/nana/wiki/Listbox-Associative-Category)
 ### Textbox
