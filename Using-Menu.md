@@ -138,17 +138,17 @@ When a renderer is set for a menu, it also affects all sub menus.
 An example to customize a renderer and make the menu semi-transparent in Windows.
 
 ![Example](http://nanapro.org/en-us/documentation/widgets/images/renderer_of_menu.png)
- The customized renderer will employ an existing menu renderer,
+
+The customized renderer will employ an existing menu renderer,
 ```C++
 #include <windows.h> //introduces Win32 APIs
 
 class renderer : public nana::menu::renderer_interface
 {
 	using color_rgb = ::nana::color_rgb;
-
 public:
 	renderer(const nana::pat::cloneable<renderer_interface>& rd)
-		: reuse_(rd)
+		: reuse_(rd) //Reuses the current renderer
 	{}
 private:
 	void background(graph_reference graph, nana::window wd) override
