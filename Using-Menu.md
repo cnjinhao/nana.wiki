@@ -104,3 +104,31 @@ The menu sets a shortkey with a character behind the first of &-character in tex
 menu.append("File(&F)");
 menu.append("&File");
 ```
+
+# Modifying Appearance
+## Gap between Menus
+The gap of menu is used to specify the pixels of gap between the menu and its sub menus.
+
+![Gap of Menus](http://nanapro.org/en-us/documentation/widgets/images/gap_of_menu.png)
+```C++
+int main()
+{
+	using namespace nana;
+
+	menu main_menu;
+	main_menu.append("Item 0");
+	main_menu.append("Item 1");
+
+	main_menu.gaps({ 3, -2 }); //Sets gaps
+
+	menu * submenu = main_menu.create_sub_menu(0);
+	submenu->append("Item 0");
+	submenu->append("Item 1");
+
+	form fm;
+	fm.events().mouse_up(menu_popuper(main_menu));
+	fm.show();
+
+	exec();
+}
+```
