@@ -133,7 +133,7 @@ int main()
 }
 ```
 
-### [Customizing Renderer](#customizing_renderer)
+### <a name="customizing_renderer"></a>Customizing Renderer
 When a renderer is set for a menu, it also affects all sub menus.
 An example to customize a renderer and make the menu semi-transparent in Windows.
 
