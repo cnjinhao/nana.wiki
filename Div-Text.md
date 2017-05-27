@@ -2,12 +2,12 @@ _**Div-Text**_ is a string used to specify a rule of layout how child windows ar
 
 # Table of Contents
 Basic Concept
-* [Field](#Field)
-* [Array](#Array)
-* [Splitter bar](#Splitter-bar)
+* [Field](#field)
+* [Array](#array)
+* [Splitter bar](#splitter-bar)
 
 Attributes of Field
-* [Name](#Name)
+* [Name](#name)
 * [vert](#vert)
 * [weight](#weight)
 * [max/min](#maxmin)
