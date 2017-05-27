@@ -1,20 +1,55 @@
 _**Div-Text**_ is a string used to specify a rule of layout how child windows are sized/placed within its parent window.
 
-# Field
+# Basic Concept
+### Field
 A basic concept is `field`. It represents an area in the window.
 Define a field
 > <>
+
 It represents the whole area of the window.
 
 Define fields
 > <><>
+
 The two fields represent left area and right area of the window.
 
 Fields can be nested, one outter `field` and three nested `fields`
 > <<><><>>
+
 The three nested fields represent left area, center area and right area of the window.
 
-## Attributes of Field
+_**Root field**_. There is an implicit root field, all the fields defined by `Div-Text` are children of root field.
+
+### Array
+> [1, 2, 3]
+
+Define an array that has 1, 2 and 3 three elements.
+
+> [1, 2, 3, repeated]
+
+The keyword `repeated` indicates the array is countless. Its elements are 1,2,3,1,2,3,1,2,3,...
+
+> [1, 2, variable, 3]
+
+The keyword `variable` is a unspecified value, it is interpreted differently by different attributes of the field(`arrange`, `gap`, `margin`). Refer to the attributes for more details.
+
+## Splitter bar
+> \<a>|\<b>
+
+Sets a splitter bar between field a and b. When a number is specified behand `|`, it stands for an initial `weight` of right `field`.
+> \<a>|30\<b>
+
+Field b's `weight` is 30px.
+
+> \<a>|30%\<b>
+
+If the number is a percentage, it indicates the percentage of sum of left and right `field`. The weight of `field` b is (weight of a + weight of b) * 30%. _**Note: the initial `weight` attribute will be ignored if the `weight` is specified for right field**_, for example.
+> \<a>|30%\<b weight=20>
+
+The `30%` is ignored because of b's `weight=20`.
+
+
+# Attributes of Field
 
 ### Name
 If a `field` has a name, the `field` can be operated. The name is a `field's` identifier.
@@ -47,12 +82,81 @@ Then, the buttons are positioned vertically.
 
 ### weight
 Specifies the width or height of a field. It depends on the type of its owner `field`. If the owner `field` is vertical, the `weight` indicates the width. If the owner field is horizontal, the `weight` indicates the height. The `weight` supports different units type.
-> < abc><weight=200 def>
+> \<abc><weight=200 def>
 
 If the width of form is 1000px, the `field` `abc` is 800px and `def` is 200px.
-> < abc><weight=60% def>< ghi>
+> \<abc><weight=60% def>\<ghi>
 
 If the width of form is 1000px, the `field` `abc` is 200px, `def` is 600px and `ghi` is 200px.
 
 ### max/min
-SPecifies the minimized/maximized weight of a field.
+Specifies the minimized/maximized `weight` of a field. When specifies the `weight` and `min`/`max` for a field at same time, the `weight` attribute only works for initializing the field.
+
+### arrange
+Specifies `weight` for a group of widgets.
+```C++
+place.div("<abc arrange=[50,100]>");
+place["abc"]<<btn0<<btn1;
+```
+![Arrange](http://nanapro.org/images/help/place_arrange.png)
+
+If the number of widgets in the field is larger than the number of elements in arrange, the extra widgets will be resized by place. 
+
+If the `variable` is given in the arrange's array, it indicates a corresponding widget's `weight` is not specified, the widget will be resized by place.
+```C++
+place.div("fld arrange=[30,variable,60,repeated]"); //Refer the arrange section for keyword repeated.
+std::vector<std::unique_ptr<button>> buttons;
+for (int i = 0; i < 6; ++i)
+{
+	buttons.emplace_back(std::make_unique<button>(fm.handle(), std::to_string(i)));
+	place["fld"] << *buttons.back();
+}
+place.collocate();
+```
+![Variable in arrange](http://nanapro.org/images/git-wiki/place/variable-arrange.png)
+
+After enlarging, the width of widget 1 and 4 is changed by the place, because their correspending `weight` in arrange is `variable`.
+
+# Grid
+### grid
+Specifies a field that positions its widgets as a grid. The value of `grid` is an `array` with 2 integral numbers.
+> <grid=[3,2]>
+
+It defines a grid field that has 3 columns and 2 rows.
+```C++
+place.div("<fld grd=[3,3]>");
+std::vector<std::unique_ptr<button>> buttons;
+for(int i = 0; i < 9; ++i)
+{
+	buttons.emplace_back(std::make_unique<button>(fm.handle(), "Button"));
+	place["fld"] << *buttons.back();
+}
+```
+![Grid](http://nanapro.org/images/help/place_grid.png)
+
+The `grid` lays the buttons out from left to right, top to bottom.
+
+### collapse
+The `grid` is like to divide the field into blocks. The `collapse` can merge the blocks, it has 4 parameters
+> <grid=[3,2] collapse(0,1,3,1)>
+
+These 4 parameters indicate (left, top, columns, rows), `collapse` merges 3 blocks in that area.
+
+```C++
+//Merges the 3 blocks in row 2.
+place.div("<fld grid=[3,2] collapse(0,1,3,1)>");
+std::vector<std::unique_ptr<button>> buttons;
+for(int i = 0; i < 4; ++i)
+{
+	buttons.emplace_back(std::make_unique<button>(fm.handle(), "Button"));
+	place["fld"] << *buttons.back();
+}
+```
+![Grid collapse](http://nanapro.org/images/help/place_collapse.png)
+
+A `grid` can be specified with more than one collapse, but overlapped `collapse` will be ignored.
+> <grid=[3,2] collapse(0,1,3,1) collapse(1,1,2,2)>
+
+The second `collapse` is ignored, because of overlap with the first one.
+
+
