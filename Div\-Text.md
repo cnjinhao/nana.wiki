@@ -135,6 +135,8 @@ As you see, there are 3 gaps.
 The `gap` can be assigned with an integral number, the `gap` interprets the integral number as an repeated array.
 > <gap=5> is interpreted as <gap=[5,repeated]>
 
+If the element of `gap`'s array is `variable`, the `variable` here will be interpreted as zero.
+
 ##### gap in grid
 > <grid=[3,3] gap=5>
 
@@ -142,8 +144,35 @@ The `gap` can be assigned with an integral number, the `gap` interprets the inte
 
 When a `field` is a `grid`, the `place` only employs the first element of `gap`, other elements are ignored.
 
-If the first element of `gap`'s array is `variable`, the `variable` here will be interpreted as zero.
+### margin
+Specifies the whitespace at edges of a `field`. It can have from 1 to 4 values.
+> <margin=[10,20,30,40]>
 
+top margin = 10,
+right margin = 20,
+bottom margin = 30,
+left margin = 40
+
+> <margin=[10,20,30]>
+
+top margin = 10,
+right margin = 20,
+bottom margin = 30
+
+> <margin=[10,20]>
+
+top and bottom margin = 10,
+left and right margin = 20
+
+> <margin=[10]>
+
+top margin = 10
+
+> <margin=20>
+
+top, right, bottom and left margin = 20
+
+The `varible` in margin is interpreted as zero.
 
 # Grid
 ### grid
