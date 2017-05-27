@@ -117,6 +117,34 @@ place.collocate();
 
 After enlarging, the width of widget 1 and 4 is changed by the place, because their correspending `weight` in arrange is `variable`.
 
+### gap
+`Gap` is used to specify a space between widgets, in pixels. The value of `gap` is an array.
+```C++
+place.div("<fld gap=[5,10,20]>");
+for (int i = 0; i < 5; ++i)
+{
+	buttons.emplace_back(std::make_unique<button>(fm.handle(), std::to_string(i)));
+	place["fld"] << *buttons.back();
+}
+place.collocate();
+```
+![Gap](http://nanapro.org/images/git-wiki/place/gap.png)
+
+As you see, there are 3 gaps.
+
+The `gap` can be assigned with an integral number, the `gap` interprets the integral number as an repeated array.
+> <gap=5> is interpreted as <gap=[5,repeated]>
+
+##### gap in grid
+> <grid=[3,3] gap=5>
+
+![Gap in grid](http://nanapro.org/images/help/place_gap.png)
+
+When a `field` is a `grid`, the `place` only employs the first element of `gap`, other elements are ignored.
+
+If the first element of `gap`'s array is `variable`, the `variable` here will be interpreted as zero.
+
+
 # Grid
 ### grid
 Specifies a field that positions its widgets as a grid. The value of `grid` is an `array` with 2 integral numbers.
