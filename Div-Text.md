@@ -1,5 +1,23 @@
 _**Div-Text**_ is a string used to specify a rule of layout how child windows are sized/placed within its parent window.
 
+# Table of Contents
+Basic Concept
+* [Field](#Field)
+* [Array](#Array)
+* [Splitter bar](#Splitter-bar)
+
+Attributes of Field
+* [Name](#Name)
+* [vert](#vert)
+* [weight](#weight)
+* [max/min](#maxmin)
+* [arrange](#arrange)
+* [gap](#gap)
+* [margin](#margin)
+
+[Grid](#Grid)
+* [collapse](#collapse)
+
 # Basic Concept
 ### Field
 A basic concept is `field`. It represents an area in the window.
@@ -33,7 +51,7 @@ The keyword `repeated` indicates the array is countless. Its elements are 1,2,3,
 
 The keyword `variable` is a unspecified value, it is interpreted differently by different attributes of the field(`arrange`, `gap`, `margin`). Refer to the attributes for more details.
 
-## Splitter bar
+### Splitter bar
 > \<a>|\<b>
 
 Sets a splitter bar between field a and b. When a number is specified behand `|`, it stands for an initial `weight` of right `field`.
