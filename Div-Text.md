@@ -4,7 +4,6 @@ _**Div-Text**_ is a string used to specify a rule of layout how child windows ar
 Basic Concept
 * [Field](#field)
 * [Array](#array)
-* [Splitter bar](#splitter-bar)
 
 Attributes of Field
 * [Name](#name)
@@ -15,8 +14,11 @@ Attributes of Field
 * [gap](#gap)
 * [margin](#margin)
 
-[Grid](#Grid)
-* [collapse](#collapse)
+Advanced Fields
+* [dock](#dock)
+* [grid](#grid)
+  - [collapse](#collapse)
+* [Splitter bar](#splitter-bar)
 
 # Basic Concept
 ### Field
@@ -50,22 +52,6 @@ The keyword `repeated` indicates the array is countless. Its elements are 1,2,3,
 > [1, 2, variable, 3]
 
 The keyword `variable` is a unspecified value, it is interpreted differently by different attributes of the field(`arrange`, `gap`, `margin`). Refer to the attributes for more details.
-
-### Splitter bar
-> \<a>|\<b>
-
-Sets a splitter bar between field a and b. When a number is specified behand `|`, it stands for an initial `weight` of right `field`.
-> \<a>|30\<b>
-
-Field b's `weight` is 30px.
-
-> \<a>|30%\<b>
-
-If the number is a percentage, it indicates the percentage of sum of left and right `field`. The weight of `field` b is (weight of a + weight of b) * 30%. _**Note: the initial `weight` attribute will be ignored if the `weight` is specified for right field**_, for example.
-> \<a>|30%\<b weight=20>
-
-The `30%` is ignored because of b's `weight=20`.
-
 
 # Attributes of Field
 
@@ -192,7 +178,24 @@ top, right, bottom and left margin = 20
 
 The `varible` in margin is interpreted as zero.
 
-# Grid
+# Advanced Fields
+### dock
+When a `field` is specified with `dock`, its child `fields` are dockable. These child `fields` called `dockable field`. A widget that attaches to a `dockable field` can be docked inside the `dock field` or floated on the desktop. The `dockable field` can't have a child field.
+
+Dockpane is a library maintained internal window which attaches to the `dockable field`, it has a title bar and a close button, it is the parent of user widgets which attaches to `dockable field`.
+
+```C++
+//Create a dock field that has one dockable field.
+place.div("<dock<dockableA>>");
+
+//Create a dockpane factory that creates a button.
+place.dock<button>("dockableA", "f", std::string{"Button"});
+
+//Create a dockpane
+place.dock_create("f");
+```
+![Dock](http://nanapro.org/images/git-wiki/place/dock.png)
+
 ### grid
 Specifies a field that positions its widgets as a grid. The value of `grid` is an `array` with 2 integral numbers.
 > <grid=[3,2]>
@@ -211,7 +214,7 @@ for(int i = 0; i < 9; ++i)
 
 The `grid` lays the buttons out from left to right, top to bottom.
 
-### collapse
+##### collapse
 The `grid` is like to divide the field into blocks. The `collapse` can merge the blocks, it has 4 parameters
 > <grid=[3,2] collapse(0,1,3,1)>
 
@@ -233,5 +236,22 @@ A `grid` can be specified with more than one collapse, but overlapped `collapse`
 > <grid=[3,2] collapse(0,1,3,1) collapse(1,1,2,2)>
 
 The second `collapse` is ignored, because of overlap with the first one.
+
+
+### Splitter bar
+> \<a>|\<b>
+
+Sets a splitter bar between field a and b. When a number is specified behand `|`, it stands for an initial `weight` of right `field`.
+> \<a>|30\<b>
+
+Field b's `weight` is 30px.
+
+> \<a>|30%\<b>
+
+If the number is a percentage, it indicates the percentage of sum of left and right `field`. The weight of `field` b is (weight of a + weight of b) * 30%. _**Note: the initial `weight` attribute will be ignored if the `weight` is specified for right field**_, for example.
+> \<a>|30%\<b weight=20>
+
+The `30%` is ignored because of b's `weight=20`.
+
 
 
