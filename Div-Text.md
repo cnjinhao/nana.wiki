@@ -16,6 +16,8 @@ Attributes of Field
 
 Advanced Fields
 * [dock](#dock)
+  - [top,right,bottom and left](#top-right-bottom-and-left)
+  - [weight](#weight-1)
 * [grid](#grid)
   - [collapse](#collapse)
 * [Splitter bar](#splitter-bar)
