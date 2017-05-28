@@ -1,5 +1,4 @@
 _**Div-Text**_ is a string used to specify a rule of layout how child windows are sized/placed within its parent window.
-
 # Table of Contents
 Basic Concept
 * [Field](#field)
@@ -53,7 +52,8 @@ The keyword `repeated` indicates the array is countless. Its elements are 1,2,3,
 
 > [1, 2, variable, 3]
 
-The keyword `variable` is a unspecified value, it is interpreted differently by different attributes of the field(`arrange`, `gap`, `margin`). Refer to the attributes for more details.
+The keyword `variable` is a unspecified value, it is interpreted differently by different attributes of the field
+(`arrange`, `gap`, `margin`). Refer to the attributes for more details.
 
 # Attributes of Field
 
@@ -179,6 +179,18 @@ top margin = 10
 top, right, bottom and left margin = 20
 
 The `varible` in margin is interpreted as zero.
+
+# Fit-Content Layout
+### fit
+The `fit` defines a `field` that layouts a widget to fit its content.
+```C++
+btna.caption("This is very long long long title");
+btnb.caption("Short title");
+place.div("<><fit x gap=5><>");
+place["x"]<<btna<<btnb;
+place.collocate();
+```
+![fit](http://nanapro.org/en-us/blog/wp-content/uploads/2017/05/1.5-place-fit.png)
 
 # Advanced Fields
 ### dock
