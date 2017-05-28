@@ -13,6 +13,10 @@ Attributes of Field
 * [gap](#gap)
 * [margin](#margin)
 
+Fit-Content Layout
+* [fit](#fit)
+* [vfit](#vfit)
+
 Advanced Fields
 * [dock](#dock)
   - [top,right,bottom and left](#top-right-bottom-and-left)
@@ -182,7 +186,7 @@ The `varible` in margin is interpreted as zero.
 
 # Fit-Content Layout
 ### fit
-The `fit` defines a `field` that layouts a widget to fit its content.
+The `fit` defines a `field` that layouts a measurable widget to fit its content.
 ```C++
 btna.caption("This is very long long long title");
 btnb.caption("Short title");
@@ -191,6 +195,18 @@ place["x"]<<btna<<btnb;
 place.collocate();
 ```
 ![fit](http://nanapro.org/en-us/blog/wp-content/uploads/2017/05/1.5-place-fit.png)
+
+### vfit
+The `vfit` layouts a measurable widget to fit its content, and the height of the content is measured with a specified fixed width. Now only `label` supports the `vfit`.
+```C++
+std::string content = "Nana C++ Library takes aim at easy-to-use and portable library, it provides a GUI framework and threads for easy programming with modern C++ methods.";
+
+label.caption(content);
+place.div("<><vfit=200 x><>");
+place["x"]<<label;
+place.collocate();
+``` 
+![vfit](http://nanapro.org/en-us/blog/wp-content/uploads/2017/05/1.5-place-vfit.png)
 
 # Advanced Fields
 ### dock
