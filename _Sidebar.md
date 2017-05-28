@@ -3,6 +3,10 @@
 ## Fundamental Concept
 [Formatted Text](https://github.com/cnjinhao/nana/wiki/Formatted-Text),
 [Inline Widgets](https://github.com/cnjinhao/nana/wiki/Creating-Inline-Widgets-for-Listbox)
+
+#### Layout Management
+[Div-Text](https://github.com/cnjinhao/nana/wiki/Div-Text)
+
 ## Using Widgets
 [Menu](https://github.com/cnjinhao/nana/wiki/Using-Menu)
 ### listbox
