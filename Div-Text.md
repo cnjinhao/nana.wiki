@@ -196,6 +196,33 @@ place.dock_create("f");
 ```
 ![Dock](http://nanapro.org/images/git-wiki/place/dock.png)
 
+The line
+> place.dock\<button>("dockableA", "f", std::string("Button"));
+
+Adds a factory that creates a `button` for the `dockable field` "dockableA", The name of the factory is "f", the 3rd parameter and after the 3rd parameters, are passed to the constructor of class `button`. The `button` is constructed by following function call
+> button{DockPaneHandle, std::forward\<Args>(third_args)...};
+
+If a factory doesn't have a name, the factory will be called immediately. Because of no name, the factory also can't be called by using `place::dock_create()`. 
+
+The line
+> place.dock_create("f");
+
+calls the specified factory "f" which creates a button. See above screenshot. If the "f" factory get called many times, a tabbar will be created for switching the multiple buttons that attaches to the same `dockable field`.
+
+![Dock tabswitch](http://nanapro.org/images/help/dock_tab.png) 
+
+##### top, right, bottom and left
+These 4 attributes specify the position of a `dockable field` to the next silbing `dockable field`. Therefore the position attribute of last `dockable field` is always ignored.
+
+##### weight
+Specifies width or height of a `dockable field`. But the `weight` behaves differently with other type `fields` if the `weight` is assigned with a percentage. The percentage `weight` for `dockable field` is a percentage of sum of current `dockable field` and its right field(s).
+
+![dock-weight](http://nanapro.org/images/help/dock_weight.png)
+
+Above screenshot illustrates the weight of dockable field when the dock field is defined as
+> \<dock>\<A weight=25%>\<B weight=25%>\<C weight=50%> 
+
+
 ### grid
 Specifies a field that positions its widgets as a grid. The value of `grid` is an `array` with 2 integral numbers.
 > <grid=[3,2]>
