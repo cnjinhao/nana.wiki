@@ -1,5 +1,8 @@
-## Configuration
+## Installation
+[General Installation Guide](https://github.com/qPCR4vir/nana-docs/wiki/Installation)
+
 [Compiling Nana with Clang 5.0](https://github.com/cnjinhao/nana/wiki/Compiling-Nana-with-Clang-5.0)
+### Configuration
 [Using Third Party Libraries](https://github.com/cnjinhao/nana/wiki/Configuration-of-Third-Party-Libraries-for-Nana)
 ## Fundamental Concept
 [Formatted Text](https://github.com/cnjinhao/nana/wiki/Formatted-Text),
