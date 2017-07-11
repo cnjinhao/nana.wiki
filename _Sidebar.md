@@ -11,7 +11,7 @@
 #### Layout Management
 [Div-Text](https://github.com/cnjinhao/nana/wiki/Div-Text)
 
-## Using Widgets
+## Widgets and Utilities
 [Menu](https://github.com/cnjinhao/nana/wiki/Using-Menu)
 ### listbox
 [Associative Categories](https://github.com/cnjinhao/nana/wiki/Listbox-Associative-Category)
