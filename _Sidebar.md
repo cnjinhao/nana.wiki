@@ -12,7 +12,7 @@
 [Div-Text](https://github.com/cnjinhao/nana/wiki/Div-Text)
 
 ## Widgets and Utilities
-[Menu](https://github.com/cnjinhao/nana/wiki/Using-Menu)
+[Inputbox](https://github.com/cnjinhao/nana/wiki/Using-Inputbox), [Menu](https://github.com/cnjinhao/nana/wiki/Using-Menu)
 ### listbox
 [Associative Categories](https://github.com/cnjinhao/nana/wiki/Listbox-Associative-Category)
 ### Textbox
