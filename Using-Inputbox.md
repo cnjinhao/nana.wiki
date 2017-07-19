@@ -60,9 +60,9 @@ int main()
 
 		if (inbox.show(name, gender, birth, height, kids))
 		{
-			auto n = name.value();		//nana::string
-			auto g = gender.value();	//nana::string
-			auto b = birth.value();		//nana::string
+			auto n = name.value();		//std::string in UTF-8
+			auto g = gender.value();	//std::string in UTF-8
+			auto b = birth.value();		//std::string in UTF-8
 			auto year = birth.year();	//int
 			auto month = birth.month(); //int
 			auto day = birth.day();		//int
