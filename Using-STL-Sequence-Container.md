@@ -1,4 +1,4 @@
-The listbox provides a component `model`, which allows a STL sequence container to be adopted as storage for a listbox category.
+The listbox has provided a component `model` since `Nana 1.4`, which allows a STL sequence container to be adopted as storage for a listbox category.
 
 ## Basic Usage ##
 ```C++
