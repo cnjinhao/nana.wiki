@@ -15,6 +15,7 @@
 [Inputbox](https://github.com/cnjinhao/nana/wiki/Using-Inputbox), [Menu](https://github.com/cnjinhao/nana/wiki/Using-Menu)
 ### listbox
 [Associative Categories](https://github.com/cnjinhao/nana/wiki/Listbox-Associative-Category),
+[Inline Widgets](https://github.com/cnjinhao/nana/wiki/Creating-Inline-Widgets-for-Listbox),
 [Using STL Sequence Container](https://github.com/cnjinhao/nana/wiki/Using-STL-Sequence-Container)
 ### Textbox
 [Highlighting Words](https://github.com/cnjinhao/nana/wiki/Textbox-:-Highlighting-Words)
