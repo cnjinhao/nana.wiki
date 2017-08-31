@@ -73,8 +73,8 @@ As you might notice, there are now many keys for this widget that can move the s
 				break;
 ```
 
-There are of course other key bindings that have an effect on the control, such as pageup & pagedown here too.  Let's say that hypothetically we want to leave all these inplace, however we wish to disable the functionality of the arrow keys (in favor of WASD).
-[perhaps we have some other plan for the arrow keys in our project, such as "swapping active controls"]
+There are of course other key bindings that have an effect on the widget, such as pageup & pagedown here too.  Let's say that hypothetically we want to leave all these inplace, however we wish to disable the functionality of the arrow keys (in favor of WASD).
+[perhaps we have some other plan for the arrow keys in our project, such as "swapping active widgets"]
 
 ```C++
 list.filter_event(nana::event_code::key_press, true /*disable internal processing for this event*/);
@@ -144,7 +144,7 @@ For the sake of "playing", let's also rebind mouse selection over to double-clic
 	});
 ```
 
-Now, in order to select a row in the listbox we would have to double-click it.  The same applies to column sort selection, as double-click now acts internally as mouse clicks had previously.
+... and now, in order to select a row in the listbox we would have to double-click it.  The same applies to column sort selection, as double-click now acts internally as mouse clicks had previously.
 
 While the changes we've made to this listbox **probably** don't seem that exciting, hopefully this will act as a stepping stone in building more complex widget-interactions.  Consider the implications of blocking widget events with forwarding events to their parent.  (eg, parent form)
 
