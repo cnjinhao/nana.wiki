@@ -58,6 +58,9 @@ int main()
 			return true; //verified successfully
 		});
 
+		//Call the show() method to show the inputbox.
+		//This method blocks the execution until the inputbox gets closed.
+		//It returns true if the user clicks OK button, or false otherwise.
 		if (inbox.show(name, gender, birth, height, kids))
 		{
 			auto n = name.value();		//std::string in UTF-8
