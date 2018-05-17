@@ -259,7 +259,7 @@ Specifies a field that positions its widgets as a grid. The value of `grid` is a
 
 It defines a grid field that has 3 columns and 2 rows.
 ```C++
-place.div("<fld grd=[3,3]>");
+place.div("<fld grid=[3,3]>");
 std::vector<std::unique_ptr<button>> buttons;
 for(int i = 0; i < 9; ++i)
 {
