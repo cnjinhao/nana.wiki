@@ -24,6 +24,7 @@ Advanced Fields
 * [grid](#grid)
   - [collapse](#collapse)
 * [Splitter bar](#splitter-bar)
+* [switchable](#switchable)
 
 # Basic Concept
 ### Field
@@ -309,6 +310,48 @@ If the number is a percentage, it indicates the percentage of sum of left and ri
 > \<a>|30%\<b weight=20>
 
 The `30%` is ignored because of b's `weight=20`.
+
+### switchable
+When a field is specified with `switchable`, it only shows one child field. If display another child field using `field_display` method, the shown child field will be hidden. It performs like a tab control.
+
+```C++
+int main()
+{
+    using namespace nana;
+
+    form fm;
+
+    button switch_btn{ fm };
+
+    listbox list{ fm };
+    textbox text{ fm };
+    label labl{ fm };
+    labl.caption("label");
+    fm.div("<btn><switchable <list><text><label>>");
+    fm["btn"] << switch_btn;
+    fm["list"] << list;
+    fm["text"] << text;
+    fm["label"] << labl;
+    fm.collocate();
+
+
+    //one of the panel list, text and label is shown when every time the switch_btn get clicked.
+    switch_btn.events().click([&] {
+        static std::vector<std::string> panels{"list", "text", "label"};
+        static int i = 0;
+        ++i;
+        if (i >= panels.size())
+            i = 0;
+
+        //Displays one of the field, other 2 fields will be hidden automatically.
+        fm.get_place().field_display(panels[i].c_str(), true);
+        fm.collocate();
+    });
+
+    fm.show();
+    exec();
+}
+```
 
 
 
