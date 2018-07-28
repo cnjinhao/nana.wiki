@@ -83,7 +83,7 @@ private:
 	void resize(const size& dimension) override
 	{
 		auto sz = dimension;
-		sz.width -= 50;
+		sz.width -= (sz.width < 50 ? 0 : 50); //Check for avoiding underflow.
 		txt_.size(sz);
 
 		rectangle r(sz.width + 5, 0, 45, sz.height);
