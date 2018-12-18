@@ -25,13 +25,18 @@ This is a development branch for clang 8.0. Save the modification.
 
 Update the lists:
 
-`sudo apt-get update`
+```
+#Add this PPA to your system if it is Ubuntu
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+```
 
 Then install clang 8 and libc++:
 
-`sudo apt-get install clang-8 lldb-8 lld-8`
-
-`sudo apt-get install libc++-8-dev libc++abi-8-dev`
+```
+sudo apt-get install clang-8 lldb-8 lld-8
+sudo apt-get install libc++-8-dev libc++abi-8-dev
+```
 
 Finally, please wait for minutes...After that, you can verify clang in terminal with following command.
 
@@ -45,7 +50,7 @@ Extract the zip file, open the makefile:
 `vi <nana-path>/build/makefile/makefile`
 
 Modify the following lines for clang 8.0
-```
+```makefile
 #GCC= g++
 GCC = clang++-8
 
@@ -60,7 +65,7 @@ Create a `use-nana.cpp` file
 `vi use-nana.cpp`
 
 Then edit the file
-```
+```c++
 #include <nana/gui.hpp>
 
 int main()
