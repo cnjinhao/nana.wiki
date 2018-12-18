@@ -30,6 +30,7 @@ Update the lists:
 Then install clang 8 and libc++:
 
 `sudo apt-get install sudo apt-get install clang-8 lldb-8 lld-8`
+
 `sudo apt-get install libc++-8-dev libc++abi-8-dev`
 
 Finally, please wait for minutes...After that, you can verify clang in terminal with following command.
