@@ -26,8 +26,11 @@ This is a development branch for clang 8.0. Save the modification.
 Update the lists:
 
 ```
+wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key|sudo apt-key add -
+
 #Add this PPA to your system if it is Ubuntu
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+
 sudo apt-get update
 ```
 
