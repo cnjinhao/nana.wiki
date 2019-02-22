@@ -1,3 +1,6 @@
+* [APPLICATIONS](#applications)
+* [WIDGETS](#widgets)
+
 # APPLICATIONS
 
 ### [ThDy DNA Hybrid](https://github.com/qPCR4vir/ThDySec)
