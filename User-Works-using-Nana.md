@@ -32,3 +32,10 @@ besh81
 ![propertygrid](https://raw.githubusercontent.com/besh81/nana-extra/master/screenshots/propertygrid.png)
 
 A specialized grid for editing properties.
+
+### [plot2d](https://github.com/besh81/nana-extra)
+[James Bremner](https://github.com/JamesBremner)
+
+2 dimensional plotting of scatter points, curves and real time plots
+
+![plot2d](https://raw.githubusercontent.com/besh81/nana-extra/master/screenshots/SplineCurve.PNG)
