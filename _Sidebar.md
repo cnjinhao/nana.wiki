@@ -2,6 +2,7 @@
 [General Installation Guide](https://github.com/qPCR4vir/nana-docs/wiki/Installation)
 
 [Compiling Nana with Clang 8.0](https://github.com/cnjinhao/nana/wiki/Compiling-Nana-with-Clang-8.0)
+[Troubleshooting MinGW](https://github.com/cnjinhao/nana/wiki/Troubleshooting-MinGW)
 ### Configuration
 [Using Third Party Libraries](https://github.com/cnjinhao/nana/wiki/Configuration-of-Third-Party-Libraries-for-Nana)
 ## Fundamental Concept
