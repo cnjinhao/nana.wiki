@@ -22,3 +22,57 @@ But `nana::filesystem` is a compact implementation of `std::filesystem`. When yo
 * `-DNANA_CMAKE_BOOST_FILESYSTEM_FORCE=1`
 * `-DBOOST_FILESYSTEM_FORCE`
 
+## Using MSYS2
+There are 2 major issues on most MinGW distros, `std::filesystem` and `COM`. The MSYS2 is a recommanded distro for Nana C++ Library.
+
+### Installing MSYS2 and MinGW
+Frist of all, please donwload `msys2-x86_64_xxx.exe` at http://www.msys2.org/, then install it(Suppose it is installed in C:\msys64).
+
+Run the msys2(c:\msys64\msys2_shell.cmd -msys), update the package database.
+
+```python
+# Update the package database
+pacman -Syu
+
+# It may prompt you to close the terminal window and run msys2 again
+pacman -Su
+```
+
+Now, install MinGW
+```
+#Install full toolchain, it may contain 17 packages.
+pacman -S mingw-w64-x86_64-toolchain
+
+#If you don't need toolchain for full GCC then you can install only C++
+pacman -S mingw-w64-x86_64-gcc
+```
+
+### Compiling Nana Using Code::Blocks
+First, we need to set compilers for Code::Blocks.
+![Configuration of Code::Blocks](http://nanapro.org/images/git-wiki/codeblocks-msys2-setting.png)
+
+Then right-click the `nana` project in Workspace, choose the `Build options...`, check `Have g++ follow the comming C++1z(aka C++17) ISO C++ Language Standard [-std=c++1z]`. Now we can build the Nana.
+
+### Compiling Nana Using Makefile
+In MSYS2's MinGW distro, there is not a `make` or `mingw32-make` contained in its `bin` directory. so we need to install `make` in MSYS2 and compile Nana in MSYS2. Run MSYS2 with g++ enabled(C:\msys2\msys2_shell.cmd -mingw64)
+```
+pacman -S make
+```
+Now, enter the `nana/build/makefile` folder, run
+```
+make -j4
+```
+The default makefile only enables `-std=c++11`, please modify it if `-std=c++17` is required.
+
+### Compiling Nana Using CMake
+In MSYS2's MinGW distro, there is not a `make` or `mingw32-make` contained in its `bin` directory. so we need to install make in MSYS2 and compile Nana in MSYS2. Run MSYS2 with g++ enabled(C:\msys2\msys2_shell.cmd -mingw64)
+```
+pacman -S cmake make
+```
+Now, enter the `nana` folder, run
+```
+mkdir cmake-build && cd cmake-build
+cmake .. -G "Unix Makefiles"
+make -j4
+```
+ 
