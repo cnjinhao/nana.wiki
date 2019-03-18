@@ -1,5 +1,5 @@
 ## Compilation errors or linkage errors by std::filesystem
-Many MinGW distros now have some problems with `std::filesystem`. To fix the problems, the simplest way is to use MSYS2(http://www.msys2.org/).
+Many MinGW distros now have some problems with `std::filesystem`. To fix the problems, the simplest way is to use MSYS2(http://www.msys2.org/) and GCC 8.2 or later.
 
 To fix the problems using other MinGW distros, please rebuild nana with `-std=c++11`/`-std=c++14`. When `C++17` is required, `-std=c++17` is still allowed if you use `boost::filesystem` /`nana::filesystem` instead of `std::filesystem`. There is simple troubleshooting guide that should resolve the problems.
 
