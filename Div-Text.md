@@ -198,7 +198,7 @@ place.collocate();
 ![fit](http://nanapro.org/en-us/blog/wp-content/uploads/2017/05/1.5-place-fit.png)
 
 ### vfit
-The `vfit` layouts a measurable widget to fit its content, and the height of the content is measured with a specified fixed width. Now only `label` supports the `vfit`.
+The `vfit` layouts a measurable widget to fit its content, and the height of the content is measured with a specified fixed width. At present (Nana 1.7) only `label` supports the `vfit`.
 ```C++
 std::string content = "Nana C++ Library takes aim at easy-to-use and portable library, it provides a GUI framework and threads for easy programming with modern C++ methods.";
 
