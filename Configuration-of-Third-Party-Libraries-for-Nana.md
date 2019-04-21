@@ -25,7 +25,7 @@ For example, if the path of Nana is C:\Nana, then the extrlib directory is C:\Na
 
 Extract files from the compressed file to the **%extrlib%**. Then you can see some static libraries(.lib/.a files) and a directory called **nana_extrlib**. The **nana_extrlib** includes some library header files, these header files are included by Nana for a certain feature.
 
-Modify the marco in header file "nana/config.hpp" for a feataure which is prepared.
+Modify the macro in header file "nana/config.hpp" for a feature which is prepared.
 
 * define **NANA_ENABLE_PNG** for support of PNG
 * define **NANA_ENABLE_JPEG** for support of JPEG
