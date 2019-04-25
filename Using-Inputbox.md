@@ -58,8 +58,9 @@ int main()
 			return true; //verified successfully
 		});
 
-		//Call the show() method to show the inputbox.
-		//This method blocks the execution until the inputbox gets closed.
+		//Call the show_modal() method to show the inputbox.
+		//This method blocks the application execution until the inputbox gets closed.
+                //To allow user to continue interacting with parent and other windows, use show() instead.
 		//It returns true if the user clicks OK button, or false otherwise.
 		if (inbox.show_modal(name, gender, birth, height, kids))
 		{
