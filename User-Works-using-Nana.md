@@ -24,6 +24,13 @@ besh81
 
 a RAD tool for Nana C++ Library 
 
+### [DiInSo](https://diinso.sourceforge.io)
+Arkadiy Marinenko
+
+![DiInSo](https://a.fsdn.com/con/app/proj/diinso/screenshots/DiInSo_main.png)
+
+Solution of the electrical resistivity tomography direct (3D) and inverse (2D and 3D) problems.
+
 # WIDGETS
 
 ### [propertygrid](https://github.com/besh81/nana-extra)
