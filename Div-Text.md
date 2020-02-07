@@ -92,7 +92,7 @@ Then, the buttons are positioned vertically.
 ![Place vertical](http://nanapro.org/images/help/place_vertical.png)
 
 ### weight
-Specifies the width or height of a field. It depends on the type of its owner `field`. If the owner `field` is vertical, the `weight` indicates the width. If the owner field is horizontal, the `weight` indicates the height. The `weight` supports different units type.
+Specifies the width or height of a field. It depends on the type of its owner `field`. If the owner `field` is vertical, the `weight` indicates the height. If the owner field is horizontal, the `weight` indicates the width. The `weight` supports different units type.
 > \<abc><weight=200 def>
 
 If the width of form is 1000px, the `field` `abc` is 800px and `def` is 200px.
