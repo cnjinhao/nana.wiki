@@ -1,6 +1,6 @@
 > Minimum supported: Nana 1.4
 
-Listbox is a sequence contaienr, but it provides functions to allow the categories can be accessed through Key-Value pairs.
+Listbox is a sequence container, but it provides functions to allow the categories can be accessed through Key-Value pairs.
 
 ```c++
 #include <nana/gui.hpp>
