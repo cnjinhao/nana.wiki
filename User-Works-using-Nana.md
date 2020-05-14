@@ -31,6 +31,15 @@ Arkadiy Marinenko
 
 Solution of the electrical resistivity tomography direct (3D) and inverse (2D and 3D) problems.
 
+### [Visual Sort](https://github.com/WentsingNee/Visual-Sort)
+Wentsing Nee
+
+![Visual Sort-main_form](https://github.com/WentsingNee/Visual-Sort/blob/master/screenshot/main_form.png)
+
+![Visual Sort-sorting](https://github.com/WentsingNee/Visual-Sort/blob/master/screenshot/sorting.png)
+
+Animation generator of presenting several sorting algorithms.
+
 # WIDGETS
 
 ### [propertygrid](https://github.com/besh81/nana-extra)
