@@ -121,10 +121,10 @@ public:
 
 Usage:
 1. Create a class (for example named MyPanel) for the kind of panel that you want to scroll through.
-2. Instantiate a ScrollPanel<MyPanel> (for example named scrollPanel).
+2. Instantiate a `ScrollPanel<MyPanel>` (for example named scrollPanel).
 3. add scrollPanel.visible to the form or panel where you want to see it. Example:
 
-```
+```c++
 class MyPanel : public panel<true> {
 	...
 };
