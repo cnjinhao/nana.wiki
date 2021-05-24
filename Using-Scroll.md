@@ -129,11 +129,11 @@ class MyPanel : public panel<true> {
 	...
 };
 
-class MyForm : form {
+class MyForm : public form {
 	place pl {*this};
 	ScrollPanel<MyPanel> scrollPanel;
 	MyForm() {	
-		pl.div("<x>")
+		pl.div("<x>");
 		pl["x"] << scrollPanel.visible; //add the visible part to the form
 	}
 };
