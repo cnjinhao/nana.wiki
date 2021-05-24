@@ -1,6 +1,6 @@
 # What is a scroll
 
-A scroll in itself doesn't do anything. You can add one to a form like any other widget. You would then have to program everything that needs to happen when the scroll is used. That can be done in part by providing an event handler. Let scroll be a `scroll<true>` (i.e., a vertical scroll; false would be a horizontal scroll).
+A scroll in itself doesn't do anything. You can add one to a form like any other widget. You would then have to program everything that needs to happen when the scroll is used. That can be done in part by providing an event handler. Let scroll be a `scroll<true>` (i.e., a vertical scroll; false would be a horizontal scroll). An event handler can be set this way:
 
 ```c++
 scroll.events().value_changed([&, this](const arg_scroll& arg)
