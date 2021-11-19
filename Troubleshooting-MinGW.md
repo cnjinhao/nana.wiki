@@ -1,5 +1,5 @@
 ## Compilation errors or linkage errors by std::filesystem
-Many MinGW distros now have some problems with `std::filesystem`. To fix the problems, the simplest way is to use MSYS2(http://www.msys2.org/) and GCC 8.2 or later.
+Many MinGW distros now have some problems with `std::filesystem`. To fix the problems, the simplest way is to use MSYS2[(http://www.msys2.org/)](https://linkify.me/9r8rxRL) and GCC 8.2 or later.
 
 To fix the problems using other MinGW distros, please rebuild nana with `-std=c++11`/`-std=c++14`. When `C++17` is required, `-std=c++17` is still allowed if you use `boost::filesystem` /`nana::filesystem` instead of `std::filesystem`. There is simple troubleshooting guide that should resolve the problems.
 
@@ -26,7 +26,7 @@ But `nana::filesystem` is a compact implementation of `std::filesystem`. When yo
 There are 2 major issues on most MinGW distros, `std::filesystem` and `COM`. The MSYS2 is a recommanded distro for Nana C++ Library.
 
 ### Installing MSYS2 and MinGW
-Frist of all, please donwload `msys2-x86_64_xxx.exe` at http://www.msys2.org/, then install it(Suppose it is installed in C:\msys64).
+Frist of all, please download [msys2-x86_64_xxx.exe](https://linkify.me/OwZw6YX), then install it(Suppose it is installed in C:\msys64).
 
 Run the msys2(c:\msys64\msys2_shell.cmd -msys), update the package database.
 
