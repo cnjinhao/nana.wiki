@@ -1,1 +1,1 @@
-gfsdfgsd
+Ne írogass már
