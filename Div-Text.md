@@ -6,8 +6,8 @@ Basic Concept
 
 Attributes of Field
 * [Name](#name)
-* [vert](#vert)
-* [weight](#weight)
+* [`vertical` or `vert`](#vert)
+* [`width` or `height` (or `weight`)](#weight)
 * [max/min](#maxmin)
 * [arrange](#arrange)
 * [gap](#gap)
@@ -72,8 +72,8 @@ place.field("id_you_specify");
 place["id_you_specify"];
 ```
 
-### vert
-Specifies a `field` that all its nested fields and contents are positioned vertically. If `vert` is not specified, the nested fields and contents are positioned horizontally. For example.
+### `vertical` or `vert`
+Specifies a `field` that all its nested fields and contents are positioned vertically. If `vertical` or `vert` is not specified, the nested fields and contents are positioned horizontally. For example.
 ```C++
 place plc{fm}; //fm is an instance of nana::form
 plc.div("<abc>"); //name abc for the field.
@@ -91,7 +91,7 @@ Then, the buttons are positioned vertically.
 
 ![Place vertical](http://nanapro.org/images/help/place_vertical.png)
 
-### weight
+### `width` or `height` (or `weight`)
 Specifies the width or height of a field. It depends on the type of its owner `field`. If the owner `field` is vertical, the `weight` indicates the height. If the owner field is horizontal, the `weight` indicates the width. The `weight` supports different units type.
 > \<abc><weight=200 def>
 
@@ -126,7 +126,7 @@ place.collocate();
 ```
 ![Variable in arrange](http://nanapro.org/images/git-wiki/place/variable-arrange.png)
 
-After enlarging, the width of widget 1 and 4 is changed by the place, because their correspending `weight` in arrange is `variable`.
+After enlarging, the width of widget 1 and 4 is changed by the place, because their corresponding `weight` in arrange is `variable`.
 
 ### gap
 `Gap` is used to specify a space between widgets, in pixels. The value of `gap` is an array.
